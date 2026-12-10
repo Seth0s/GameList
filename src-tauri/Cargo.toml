@@ -1,0 +1,27 @@
+[package]
+name = "gamelist"
+version = "2.0.0"
+description = "Diário local de jogos zerados"
+authors = ["Seth0s"]
+edition = "2021"
+rust-version = "1.78.0"
+
+[lib]
+name = "gamelist_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "gamelist"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+rusqlite = { version = "0.31", features = ["bundled"] }
+url = "2"
+uuid = { version = "1", features = ["v4"] }
